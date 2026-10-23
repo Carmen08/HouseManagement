@@ -1,0 +1,30 @@
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+
+  &.dark{
+    background-color: rgb(6, 5, 27);
+    color: #f2f2f2;
+  }
+}
+
+.btn {
+  position: absolute;
+  top: 1rem;
+  cursor: pointer;
+
+  &.home{
+    left: 1rem;
+  }
+
+  &.mode{
+    right: 1rem;
+  }
+}
