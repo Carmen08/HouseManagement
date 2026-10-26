@@ -33,6 +33,17 @@ body {
   top: 1rem;
   cursor: pointer;
   z-index: 10;
+  transition: transform 0.08s ease, filter 0.08s ease, opacity 0.08s ease;
+}
+
+.menuBtn-article {
+  cursor: pointer;
+}
+
+.menuBtn-article:active .btn,
+.btn:active {
+  transform: scale(0.92);
+  filter: brightness(0.9);
 }
 
 .menu-bar .btn.home {
