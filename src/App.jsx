@@ -33,6 +33,16 @@ export default function App(){
       ])
   }
 
+  function updateHomes(updatedHome){
+    setHomes(homes.map(h => {
+      if(h.id === updatedHome.id){
+        return updatedHome;
+      } else {
+        return h;
+      }
+    }));
+  }
+
   return (
     <ModeContext value={modeClass}>
       <div className={`app ${modeClass}`}>
@@ -60,7 +70,7 @@ export default function App(){
           {screen === 'main' ? (
             <MainPage onVisitHome={handleVisitHome} initialHomes={homes} onAddHome={handleAddHome} />
           ) : (
-            <HousePage home={selectedHouse} onBack={handleBackHome} />
+            <HousePage home={selectedHouse} onBack={handleBackHome} updateHomes={updateHomes} />
           )}
         </div>
       </div>
