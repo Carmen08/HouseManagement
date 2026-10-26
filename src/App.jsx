@@ -3,20 +3,41 @@ import { ModeContext } from './contexts/ModeContext';
 import './App.css'
 import MenuButton from './components/MenuButton';
 import MainPage from './components/MainPage';
+import HousePage from './components/HousePage';
 
 export default function App(){
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [screen, setScreen] = useState('main');
+  const [selectedHouse, setSelectedHouse] = useState(null);
+  const [homes, setHomes] = useState([]);
   const modeClass = isDarkMode ? 'dark' : 'light';
 
   function handleClickMode(){
     setIsDarkMode(!isDarkMode);
   }
 
+  function handleVisitHome(home){
+    setSelectedHouse(home);
+    setScreen('house');
+  }
+
+  function handleBackHome(){
+    setSelectedHouse(null);
+    setScreen('main');
+  }
+
+  function handleAddHome(){
+      setHomes([
+          ...homes,
+          {id: homes.length + 1, houseName: `house ${homes.length + 1}`}
+      ])
+  }
+
   return (
     <ModeContext value={modeClass}>
       <div className={`app ${modeClass}`}>
         <div className="menu-bar">
-          <MenuButton title='home' svgClass='home' >
+          <MenuButton title='home' svgClass='home' handleClick={() => setScreen('main')} >
             <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
               <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
               <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
@@ -36,7 +57,11 @@ export default function App(){
         </div>
         
         <div className="page-container">
-          <MainPage />
+          {screen === 'main' ? (
+            <MainPage onVisitHome={handleVisitHome} initialHomes={homes} onAddHome={handleAddHome} />
+          ) : (
+            <HousePage home={selectedHouse} onBack={handleBackHome} />
+          )}
         </div>
       </div>
     </ModeContext>
