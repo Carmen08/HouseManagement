@@ -4,27 +4,85 @@ html, body, #root {
   height: 100%;
 }
 
-.app {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-
-  &.dark{
-    background-color: rgb(6, 5, 27);
-    color: #f2f2f2;
-  }
+body {
+  font-family: Arial, sans-serif;
 }
 
-.btn {
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.app.dark {
+  background-color: rgb(6, 5, 27);
+  color: #f2f2f2;
+}
+
+.menu-bar {
+  position: relative;
+  width: 100%;
+  height: 4rem;
+  box-sizing: border-box;
+}
+
+.menu-bar .btn {
   position: absolute;
   top: 1rem;
   cursor: pointer;
+  z-index: 10;
+}
 
-  &.home{
-    left: 1rem;
-  }
+.menu-bar .btn.home {
+  left: 1rem;
+  width: 32px;
+  height: 32px;
+}
 
-  &.mode{
-    right: 1rem;
-  }
+.menu-bar .btn.mode {
+  right: 1rem;
+}
+
+.btn.newHome {
+  width: 32px;
+  height: 32px;
+}
+
+.page-container {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(0, 90px);
+}
+
+.main-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.main-page .btn {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.page-container > * {
+  width: 100%;
+  height: 100%;
+}
+
+.menuBtn-article{
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  align-items: center;
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ModeContext } from './contexts/ModeContext';
 import './App.css'
 import MenuButton from './components/MenuButton';
+import MainPage from './components/MainPage';
 
 export default function App(){
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -14,22 +15,29 @@ export default function App(){
   return (
     <ModeContext value={modeClass}>
       <div className={`app ${modeClass}`}>
-        <MenuButton title='home' svgClass='home' >
-          <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
-            <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          </g>
-        </MenuButton>
-        <MenuButton title={isDarkMode ? 'light-mode' : 'dark-mode'} svgClass='mode' handleClick={handleClickMode}>
-          {isDarkMode ?
+        <div className="menu-bar">
+          <MenuButton title='home' svgClass='home' >
             <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 4h.01M20 12h.01M12 20h.01M4 12h.01m13.647-5.657h.01m-.01 11.314h.01m-11.324 0h.01m-.01-11.314h.01"/>
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
             </g>
-            :
-            <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
-          }
-        </MenuButton>
+          </MenuButton>
+
+          <MenuButton title={isDarkMode ? 'light-mode' : 'dark-mode'} svgClass='mode' handleClick={handleClickMode}>
+            {isDarkMode ?
+              <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 4h.01M20 12h.01M12 20h.01M4 12h.01m13.647-5.657h.01m-.01 11.314h.01m-11.324 0h.01m-.01-11.314h.01"/>
+              </g>
+              :
+              <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+            }
+          </MenuButton>
+        </div>
+        
+        <div className="page-container">
+          <MainPage />
+        </div>
       </div>
     </ModeContext>
   );
