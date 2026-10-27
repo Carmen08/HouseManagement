@@ -29,18 +29,22 @@ export default function App(){
   function handleAddHome(){
       setHomes([
           ...homes,
-          {id: homes.length + 1, houseName: `house ${homes.length + 1}`}
+          {id: homes.length + 1, houseName: `house ${homes.length + 1}`, deleted: false}
       ])
   }
 
-  function updateHomes(updatedHome){
-    setHomes(homes.map(h => {
+  function updateHomes(updatedHome, goBack = false){
+    const newHomes = homes.map(h => {
       if(h.id === updatedHome.id){
         return updatedHome;
-      } else {
+      } else{
         return h;
       }
-    }));
+    });
+    setHomes(newHomes.filter(h => !h.deleted));
+    if(goBack) {
+      handleBackHome();
+    }
   }
 
   return (

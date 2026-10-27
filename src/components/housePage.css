@@ -13,11 +13,16 @@
     color: gray;
 }
 
-.image:active{
+.image:active,
+.delete:active{
     transform: scale(0.92);
     filter: brightness(0.9);
 }
 
 .input{
     font-size: 2em;
+}
+
+.delete{
+    color: red;
 }
