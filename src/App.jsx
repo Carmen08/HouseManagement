@@ -10,6 +10,7 @@ export default function App(){
   const [screen, setScreen] = useState('main');
   const [selectedHouse, setSelectedHouse] = useState(null);
   const [homes, setHomes] = useState([]);
+  const [nextId, setNextId] = useState(0);
   const modeClass = isDarkMode ? 'dark' : 'light';
 
   function handleClickMode(){
@@ -27,10 +28,12 @@ export default function App(){
   }
 
   function handleAddHome(){
-      setHomes([
-          ...homes,
-          {id: homes.length + 1, houseName: `house ${homes.length + 1}`, deleted: false}
-      ])
+    setHomes([
+        ...homes,
+        {id: nextId, houseName: `house ${nextId}`, deleted: false}
+    ]);
+
+    setNextId(nextId + 1);
   }
 
   function updateHomes(updatedHome, goBack = false){
