@@ -13,28 +13,63 @@ export default function HousePage({ home, updateHomes }) {
     });
   }
 
-  function handleDeleteHome(){
-    updateHomes({
+  async function fetchUpdateHouse(){
+    const updatedHome = {
       ...home,
-      deleted: true
-    }, true);
+      houseName: houseTitle
+    };
+    const response = await fetch(`http://localhost:4000/api/houses/${home._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
+        body: JSON.stringify(updatedHome)
+    });
+    if(!response.ok){
+      const err = await response.json().catch(() => {error: 'Unknown'});
+      alert('Failed to update:', (err.error || response.statusText));
+      return;
+    }
+
+    const updated = await response.json().house;
+    setHouseTitle(houseTitle);
+    updateHomes(updated);
+  }
+
+  function handleDeleteHome(){
+    async function fetchDeleteHome(){
+      const response = await fetch(`http://localhost:4000/api/houses/${home._id}`, {
+        method: 'DELETE'
+        //, headers: {Authorization: `Bearer ${token}`}
+      })
+      if(!response.ok){
+        const err = await response.json().catch(() => ({error: 'Unknown'}));
+        alert('Failed to delete: ' + (err.error || response.statusText));
+        return;
+      }
+      const deleted = await response.json().deleted;
+      updateHomes({
+        ...deleted,
+        deleted: 1
+      }, true);
+    }
+    fetchDeleteHome();
   }
 
   return (
     <div className="house-page">
-      <EditableTitle text={houseTitle} updateTitle={handleUpdateTitle} deleteHome={handleDeleteHome} />
+      <EditableTitle text={houseTitle} updateTitle={handleUpdateTitle} deleteHome={handleDeleteHome} updateHomeDb={fetchUpdateHouse} />
       <HouseMenu/>
     </div>
   );
 }
 
 
-function EditableTitle({ text, updateTitle, deleteHome }){
+function EditableTitle({ text, updateTitle, deleteHome, updateHomeDb }){
   const [isEditing, setIsEditing] = useState(false);
 
   function handleKewyDown(e){
     if(e.key === 'Enter'){
       setIsEditing(false);
+      updateHomeDb();
     }
   }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ModeContext } from './contexts/ModeContext';
 import './App.css'
 import MenuButton from './components/MenuButton';
@@ -10,8 +10,28 @@ export default function App(){
   const [screen, setScreen] = useState('main');
   const [selectedHouse, setSelectedHouse] = useState(null);
   const [homes, setHomes] = useState([]);
-  const [nextId, setNextId] = useState(0);
+  const [homeIndex, setHomeIndex] = useState(0);
   const modeClass = isDarkMode ? 'dark' : 'light';
+
+  useEffect(() => {
+    async function fetchHouses()
+    {
+      try{
+        const response = await fetch('http://localhost:4000/api/houses');
+        if(!response.ok){
+          throw new Error('HTTP Error:', response.status);
+        }
+        const houses = await response.json();
+        setHomes(houses);
+        setHomeIndex(houses.length);
+      } catch(err){
+        console.log('ERROR:', err.message);
+      } finally{
+
+      }
+    }
+    fetchHouses();
+  }, [homes]);
 
   function handleClickMode(){
     setIsDarkMode(!isDarkMode);
@@ -28,23 +48,43 @@ export default function App(){
   }
 
   function handleAddHome(){
-    setHomes([
-        ...homes,
-        {id: nextId, houseName: `house ${nextId}`, deleted: false}
-    ]);
+    const newHome = {houseName: 'house ' + homeIndex, deleted: 0};
+    async function postHome(){
+      try{
+        const response = await fetch('http://localhost:4000/api/houses',{
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
+          body: JSON.stringify(newHome)
+        })
+        if(!response.ok){
+          const error = await response.json().catch(() => ({error: 'Unknown'}));
+          return alert('Create home failed:', (error.error||response.statusText));
+        }
+        const data = await response.json();
+        const createdHome = data.house;
+        setHomes([
+          ...homes,
+          createdHome
+        ]);
+      } catch(err){
 
-    setNextId(nextId + 1);
+      } finally{
+
+      }
+    }
+    postHome();
+    setHomeIndex(homeIndex + 1);
   }
 
   function updateHomes(updatedHome, goBack = false){
-    const newHomes = homes.map(h => {
-      if(h.id === updatedHome.id){
-        return updatedHome;
-      } else{
-        return h;
-      }
-    });
-    setHomes(newHomes.filter(h => !h.deleted));
+    // const newHomes = homes.map(h => {
+    //   if(h.id === updatedHome.id){
+    //     return updatedHome;
+    //   } else{
+    //     return h;
+    //   }
+    // });
+    // setHomes(newHomes.filter(h => !h.deleted));
     if(goBack) {
       handleBackHome();
     }

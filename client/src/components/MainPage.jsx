@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import MenuButton from "./MenuButton";
 
 export default function MainPage({ onVisitHome, initialHomes, onAddHome }){
@@ -13,7 +13,7 @@ export default function MainPage({ onVisitHome, initialHomes, onAddHome }){
             {initialHomes.map(h => {
                 return (
                 <MenuButton
-                    key={h.id}
+                    key={h._id}
                     title={h.houseName}
                     svgClass='newHome'
                     showTitle={true}
