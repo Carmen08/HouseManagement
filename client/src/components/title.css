@@ -19,3 +19,7 @@
         transition: transform 0.1s ease-in-out, filter 0.1s ease-in-out;
     }
 }
+
+h1{
+    padding-right: 10px;
+}
