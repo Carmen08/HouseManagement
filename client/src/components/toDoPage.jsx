@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import MenuButton from './MenuButton';
 import './toDoPage.css';
+import Title from './Title';
 
 export default function ToDoPage({setScreen}){
     /*
@@ -11,12 +12,27 @@ export default function ToDoPage({setScreen}){
         * Quan es chequi una casella, tatxar-la i posar-la al final de la llista, i deschekjar-la si es deschequeja
     */
 
+    function onAddTask(){
+
+    }
+
+    function onDeleteTask(){}
+
     return (
         <div className="todo-page">
             <MenuButton title='Back' svgClass='back' handleClick={() => setScreen('house')} >
                 <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m12 19l-7-7l7-7m7 7H5"/>
             </MenuButton>
-            <h1>ToDo List</h1>
+            <Title text="ToDo List">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" className="image" onClick={onAddTask}>
+                    <title>Add</title>
+                    <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7v14"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" className="delete" onClick={onDeleteTask}>
+                    <title>Delete</title>
+                    <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+            </Title>
             <ul className="todo-list">
                 <ToDoItem text="Buy groceries" />
                 <ToDoItem text="Clean the house" />
