@@ -1,16 +1,20 @@
 import MenuButton from './MenuButton';
 
-export default function HouseMenu(){
+export default function HouseMenu({ setScreen }){
     
     function handleMenuClick(goToPage){
         switch(goToPage){
             case 'todo':
+                setScreen('todo');
                 break;
             case 'menu':
+                setScreen('menu');
                 break;
             case 'expenses':
+                setScreen('expenses');
                 break;
             case 'calendar':
+                setScreen('calendar');
                 break;
             default:
                 throw 'Error';
