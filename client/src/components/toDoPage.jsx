@@ -4,6 +4,7 @@ import './toDoPage.css';
 import Title from './Title';
 
 export default function ToDoPage({setScreen}){
+    const [tasks, setTasks] = useState([]);
     /*
         * Títol ToDo list
         * fletxa enrere al costat de la caseta per tornar a casa 
@@ -13,7 +14,7 @@ export default function ToDoPage({setScreen}){
     */
 
     function onAddTask(){
-
+        setTasks([...tasks, 'Nova tasca']);
     }
 
     function onDeleteTask(){}
@@ -38,27 +39,50 @@ export default function ToDoPage({setScreen}){
                 </svg>
             </Title>
             <ul className="todo-list">
-                <ToDoItem text="Buy groceries" />
-                <ToDoItem text="Clean the house" />
-                <ToDoItem text="Do laundry" />
+                {tasks.map((task, index) => (
+                    <ToDoItem key={index} initialText={task} />
+                ))}
             </ul>
         </div>
     );
 }
 
-function ToDoItem({text}){
+function ToDoItem({initialText}){
     const [checked, setChecked] = useState(false);
+    const [isEditing, setIsEditing] = useState(false);
+    const [text, setText] = useState(initialText);
     const labelStyle = checked ? {textDecoration: 'line-through', color: 'gray'} : {textDecoration: 'none', color: 'black'};
 
-    function handlecheck(e){
-        setChecked(!checked);
+    function handleCheck(){
+        setChecked(current => !current);
+    }
+
+    function handleLabelClick(e){
+        e.preventDefault();
+        if(!checked){
+            setIsEditing(current => !current);
+        }
+    }
+
+    function handleKeyDown(e){
+        if(e.key === 'Enter'){
+            setText(e.target.value);
+            setIsEditing(false);
+        }
     }
     
     return (
         <li >
-            <label style={labelStyle}>
-                <input type="checkbox" checked={checked} onChange={handlecheck} />
-                {text}
+            <label style={labelStyle} onClick={handleLabelClick}>
+                <input
+                    type="checkbox"
+                    checked={checked}
+                    onClick={e => e.stopPropagation()}
+                    onChange={handleCheck}
+                />
+                {isEditing
+                    ? <input type="text" defaultValue={text} onClick={e => e.stopPropagation()} onKeyDown={e => handleKeyDown(e)} autoFocus />
+                    : text}
             </label>
         </li>
     );
