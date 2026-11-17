@@ -1,6 +1,7 @@
 import { useState } from "react";
 import './housePage.css';
 import HouseMenu from "./HouseMenu";
+import Title from "./Title";
 
 export default function HousePage({ home, updateHomes, setScreen }) {
   const [houseTitle, setHouseTitle] = useState(home.houseName);

@@ -1,0 +1,21 @@
+.title{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    width: 100vw;
+    height: 100%;
+}
+
+.image{
+    padding: 5px;
+    color: gray;
+
+    &:hover{
+        cursor: pointer;
+        transform: scale(0.92);
+        filter: brightness(0.9);
+        transition: transform 0.1s ease-in-out, filter 0.1s ease-in-out;
+    }
+}
