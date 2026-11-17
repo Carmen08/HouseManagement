@@ -1,10 +1,10 @@
-import {useState} from 'react';
-import MenuButton from './MenuButton';
+import {useState, useRef} from 'react';
 import './toDoPage.css';
 import Title from './Title';
 
 export default function ToDoPage({setScreen}){
     const [tasks, setTasks] = useState([]);
+    const nextId = useRef(0);
     /*
         * Títol ToDo list
         * fletxa enrere al costat de la caseta per tornar a casa 
@@ -14,10 +14,16 @@ export default function ToDoPage({setScreen}){
     */
 
     function onAddTask(){
-        setTasks([...tasks, 'Nova tasca']);
+        setTasks([...tasks, {'id': nextId.current++, 'completed': false, 'text': 'Nova tasca'}]);
     }
 
-    function onDeleteTask(){}
+    function onDeleteCompletedTasks(){
+        setTasks(tasks.filter(t => !t.completed));
+    }
+
+    function onUpdateTask(id, task){
+        setTasks(tasks.map(t => t.id === id ? {...t, ...task} : t));
+    }
 
     return (
         <div className="todo-page">
@@ -33,34 +39,38 @@ export default function ToDoPage({setScreen}){
                     <title>Add</title>
                     <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 12h14m-7-7v14"/>
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" className="delete" onClick={onDeleteTask}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" className="delete" onClick={onDeleteCompletedTasks}>
                     <title>Delete</title>
                     <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                 </svg>
             </Title>
             <ul className="todo-list">
                 {tasks.map((task, index) => (
-                    <ToDoItem key={index} initialText={task} />
+                    <ToDoItem key={task.id} initialText={task.text} completed={task.completed} id={task.id} onUpdate={onUpdateTask} />
                 ))}
             </ul>
         </div>
     );
 }
 
-function ToDoItem({initialText}){
-    const [checked, setChecked] = useState(false);
+function ToDoItem({initialText, completed, id, onUpdate}){
+    const [checked, setChecked] = useState(completed);
     const [isEditing, setIsEditing] = useState(false);
     const [text, setText] = useState(initialText);
     const labelStyle = checked ? {textDecoration: 'line-through', color: 'gray'} : {textDecoration: 'none', color: 'black'};
 
     function handleCheck(){
-        setChecked(current => !current);
+        if(!isEditing) {
+            setChecked(current => !current);
+            onUpdate(id, {completed: !checked});
+        }
     }
 
     function handleLabelClick(e){
         e.preventDefault();
         if(!checked){
             setIsEditing(current => !current);
+            onUpdate(id, {text: text});
         }
     }
 
@@ -68,6 +78,7 @@ function ToDoItem({initialText}){
         if(e.key === 'Enter'){
             setText(e.target.value);
             setIsEditing(false);
+            onUpdate(id, {text: e.target.value});
         }
     }
     
