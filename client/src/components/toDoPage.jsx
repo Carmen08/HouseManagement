@@ -32,7 +32,6 @@ export default function ToDoPage({setScreen, houseId}){
     }, [houseId]);
 
     function onAddTask(){
-        //POST tasks
         const newTask = {
             houseId: houseId,
             text: 'Nova tasca',
@@ -64,7 +63,7 @@ export default function ToDoPage({setScreen, houseId}){
     function onUpdateTask(id, task){
         //PUT tasks
         //if successful, then update the tasks state
-        setTasks(tasks.map(t => t.id === id ? {...t, ...task} : t));
+        setTasks(tasks.map(t => t._id === id ? {...t, ...task} : t));
     }
 
     return (

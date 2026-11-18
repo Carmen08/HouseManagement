@@ -52,4 +52,34 @@ router.post('/', authMiddleware, async (req, res) => {
     } finally{}
 })
 
+router.put('/:id', authMiddleware, async (req, res) => {
+    try{
+        const {id} = req.params;
+        if(!id) return res.status(400).json({error: 'Missing id parameter'});
+        if(!ObjectId.isValid(id)) return res.status(400).json({error: 'InvalidId'});
+
+        const {text, completed} = req.body || {};
+        if(text && typeof text !== 'string') return res.status(400).json({error: 'Invalid or missing text'});
+        if(completed !== undefined && completed !== 0 && completed !== 1) return res.status(400).json({error: 'Invalid or missing completed value'});
+        
+        const col = await getCollection('tasks');
+        const filter = {_id: new ObjectId(id)};
+        const update = {
+            $set: {
+                text: text,
+                completed: completed
+            }
+        };
+        
+        const result = await col.findOneAndUpdate(filter, update, { returnDocument: 'after' });
+        if(!result) return res.status(404).json({error: 'Not found or not authorized'});
+
+        const updated = normalizeTask(result);
+        return res.json({success: true, task: updated});
+    } catch(err){
+        console.error('Error updating task in MongoDB:', err && err.message);
+        return res.status(500).json({ error: 'Failed to update task' });
+    } finally{}
+})
+
 module.exports = router;
