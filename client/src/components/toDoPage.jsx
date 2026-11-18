@@ -2,7 +2,7 @@ import {useState, useRef, useEffect} from 'react';
 import './toDoPage.css';
 import Title from './Title';
 
-export default function ToDoPage({setScreen}){
+export default function ToDoPage({setScreen, houseId}){
     const [tasks, setTasks] = useState([]);
     const nextId = useRef(0);
     /*
@@ -15,25 +15,38 @@ export default function ToDoPage({setScreen}){
 
     useEffect(() => {
         async function fetchTasks(){
+            console.log('Fetching tasks for houseId:', houseId);
             try{
-
+                const response = await fetch(`http://localhost:4000/api/v1/tasks/${houseId}`);
+                if(!response.ok){
+                    throw new Error('HTTP Error:', response.status);
+                }
+                const tasks = await response.json();
+                setTasks(tasks);
             } catch(err){
                 console.log('ERROR:', err.message);
             } finally {
 
             }
         }
-    }, [tasks]);
+        fetchTasks();
+    }, [houseId]);
 
     function onAddTask(){
+        //POST tasks
+        //if successful, then update the tasks state
         setTasks([...tasks, {'id': nextId.current++, 'completed': false, 'text': 'Nova tasca'}]);
     }
 
     function onDeleteCompletedTasks(){
+        //DELETE task
+        //if succesfull, then update the tasks state
         setTasks(tasks.filter(t => !t.completed));
     }
 
     function onUpdateTask(id, task){
+        //PUT tasks
+        //if successful, then update the tasks state
         setTasks(tasks.map(t => t.id === id ? {...t, ...task} : t));
     }
 
@@ -58,7 +71,7 @@ export default function ToDoPage({setScreen}){
             </Title>
             <ul className="todo-list">
                 {tasks.map((task, index) => (
-                    <ToDoItem key={task.id} initialText={task.text} completed={task.completed} id={task.id} onUpdate={onUpdateTask} />
+                    <ToDoItem key={task._id} initialText={task.text} completed={task.completed} id={task._id} onUpdate={onUpdateTask} />
                 ))}
             </ul>
         </div>

@@ -100,7 +100,7 @@ export default function App(){
         case 'todo':
           return (
             <div className="page-container--flex">
-              <ToDoPage setScreen={setScreen} />
+              <ToDoPage setScreen={setScreen} houseId={selectedHouse?._id} />
             </div>
           );
       case 'menu':
