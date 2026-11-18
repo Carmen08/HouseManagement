@@ -15,7 +15,6 @@ export default function ToDoPage({setScreen, houseId}){
 
     useEffect(() => {
         async function fetchTasks(){
-            console.log('Fetching tasks for houseId:', houseId);
             try{
                 const response = await fetch(`http://localhost:4000/api/v1/tasks/${houseId}`);
                 if(!response.ok){
@@ -34,8 +33,26 @@ export default function ToDoPage({setScreen, houseId}){
 
     function onAddTask(){
         //POST tasks
-        //if successful, then update the tasks state
-        setTasks([...tasks, {'id': nextId.current++, 'completed': false, 'text': 'Nova tasca'}]);
+        const newTask = {
+            houseId: houseId,
+            text: 'Nova tasca',
+            completed: 0
+        };
+        async function postTask(){
+            const response = await fetch('http://localhost:4000/api/v1/tasks',{
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
+                body: JSON.stringify(newTask)
+            })
+            if(!response.ok){
+                const error = await response.json().catch(() => ({error: 'Unknown'}));
+                return alert('Failed to add task: ' + (error.error || response.statusText));
+            }
+            const data = await response.json();
+            const createdTask = data.task;
+            setTasks([...tasks, createdTask]);
+        }
+        postTask();
     }
 
     function onDeleteCompletedTasks(){
