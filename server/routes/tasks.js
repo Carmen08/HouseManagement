@@ -22,8 +22,8 @@ router.get('/:houseId', authMiddleware, async (req, res) => {
     try{
         const houseId = new ObjectId(req.params.houseId);
         const collection = await getCollection('tasks');
-        const filter = {deleted: 0, houseId: houseId};
-        
+        const filter = {houseId: houseId};
+
         const items = await collection.find(filter).toArray();
         res.json(items);
     } catch(err){
@@ -43,8 +43,7 @@ router.post('/', authMiddleware, async (req, res) => {
         const task = {
             houseId: new ObjectId(houseId),
             text: text,
-            completed: completed,
-            deleted: 0
+            completed: completed
         };
         const result = await collection.insertOne(task);
         const normalizedTask = normalizeTask({...task, _id: result.insertedId});
@@ -71,8 +70,7 @@ router.put('/:id', authMiddleware, async (req, res) => {
         const update = {
             $set: {
                 text: text,
-                completed: completed,
-                deleted: 0
+                completed: completed
             }
         };
         
@@ -107,6 +105,25 @@ router.delete('/:id', authMiddleware, async (req, res) => {
     } finally{
 
     }
+})
+
+router.delete('/completed/:houseId', authMiddleware, async (req, res) => {
+    try{
+        const {houseId} = req.params;
+        if(!houseId) return res.status(400).json({error: 'Missing houseId parameter'});
+        if(!ObjectId.isValid(houseId)) return res.status(400).json({error: 'Invalid houseId'});
+
+        const col = await getCollection('tasks');
+        const filter = {houseId: new ObjectId(houseId), completed: 1};
+
+        const result = await col.deleteMany(filter);
+        if(!result) return res.status(404).json({error: 'Not found or not authorized'});
+
+        return res.json({success: true, deleted: result.deletedCount});
+    } catch(err){
+        console.error('Error deleting completed tasks in MongoDB:', err && err.message);
+        return res.status(500).json({ error: 'Failed to delete completed tasks' });
+    } finally{}
 })
 
 module.exports = router;
