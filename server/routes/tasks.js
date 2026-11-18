@@ -22,7 +22,7 @@ router.get('/:houseId', authMiddleware, async (req, res) => {
     try{
         const houseId = new ObjectId(req.params.houseId);
         const collection = await getCollection('tasks');
-        const items = await collection.find({completed: 0, houseId: houseId}).toArray();
+        const items = await collection.find({deleted: 0, houseId: houseId}).toArray();
         res.json(items);
     } catch(err){
         console.error('Error fetching tasks from MongoDB:', err && err.message);
@@ -41,7 +41,8 @@ router.post('/', authMiddleware, async (req, res) => {
         const task = {
             houseId: new ObjectId(houseId),
             text: text,
-            completed: completed
+            completed: completed,
+            deleted: 0
         };
         const result = await collection.insertOne(task);
         const normalizedTask = normalizeTask({...task, _id: result.insertedId});
@@ -68,7 +69,8 @@ router.put('/:id', authMiddleware, async (req, res) => {
         const update = {
             $set: {
                 text: text,
-                completed: completed
+                completed: completed,
+                deleted: 0
             }
         };
         
