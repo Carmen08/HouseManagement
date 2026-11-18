@@ -14,7 +14,10 @@ app.get('/health', (req, res) => {
 })
 
 const houses = require('./routes/houses');
-app.use('/api/houses', houses);
+app.use('/api/v1/houses', houses);
+
+const tasks = require('./routes/tasks');
+app.use('/api/v1/tasks', tasks);
 
 const port = 4000
 app.listen(port, () => {

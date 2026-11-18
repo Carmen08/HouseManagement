@@ -1,4 +1,4 @@
-import {useState, useRef} from 'react';
+import {useState, useRef, useEffect} from 'react';
 import './toDoPage.css';
 import Title from './Title';
 
@@ -12,6 +12,18 @@ export default function ToDoPage({setScreen}){
         * Botó per afegir tasca nova, que obre un input per escriure la tasca i un botó per guardar-la
         * Quan es chequi una casella, tatxar-la i posar-la al final de la llista, i deschekjar-la si es deschequeja
     */
+
+    useEffect(() => {
+        async function fetchTasks(){
+            try{
+
+            } catch(err){
+                console.log('ERROR:', err.message);
+            } finally {
+
+            }
+        }
+    }, [tasks]);
 
     function onAddTask(){
         setTasks([...tasks, {'id': nextId.current++, 'completed': false, 'text': 'Nova tasca'}]);
