@@ -1,8 +1,9 @@
 import { useState } from "react";
 import './housePage.css';
 import HouseMenu from "./HouseMenu";
+import Title from "./Title";
 
-export default function HousePage({ home, updateHomes }) {
+export default function HousePage({ home, updateHomes, setScreen }) {
   const [houseTitle, setHouseTitle] = useState(home.houseName);
 
   function handleUpdateTitle(title){
@@ -57,7 +58,7 @@ export default function HousePage({ home, updateHomes }) {
   return (
     <div className="house-page">
       <EditableTitle text={houseTitle} updateTitle={handleUpdateTitle} deleteHome={handleDeleteHome} updateHomeDb={fetchUpdateHouse} />
-      <HouseMenu/>
+      <HouseMenu setScreen={setScreen} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import './App.css'
 import MenuButton from './components/MenuButton';
 import MainPage from './components/MainPage';
 import HousePage from './components/HousePage';
+import ToDoPage from './components/toDoPage';
 
 export default function App(){
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -17,7 +18,7 @@ export default function App(){
     async function fetchHouses()
     {
       try{
-        const response = await fetch('http://localhost:4000/api/houses');
+        const response = await fetch('http://localhost:4000/api/v1/houses');
         if(!response.ok){
           throw new Error('HTTP Error:', response.status);
         }
@@ -51,7 +52,7 @@ export default function App(){
     const newHome = {houseName: 'house ' + homeIndex, deleted: 0};
     async function postHome(){
       try{
-        const response = await fetch('http://localhost:4000/api/houses',{
+        const response = await fetch('http://localhost:4000/api/v1/houses',{
           method: 'POST',
           headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
           body: JSON.stringify(newHome)
@@ -77,16 +78,39 @@ export default function App(){
   }
 
   function updateHomes(updatedHome, goBack = false){
-    // const newHomes = homes.map(h => {
-    //   if(h.id === updatedHome.id){
-    //     return updatedHome;
-    //   } else{
-    //     return h;
-    //   }
-    // });
-    // setHomes(newHomes.filter(h => !h.deleted));
     if(goBack) {
       handleBackHome();
+    }
+  }
+
+  function renderScreen(){
+    switch(screen){
+      case 'main':
+        return (
+          <div className="page-container">
+            <MainPage onVisitHome={handleVisitHome} initialHomes={homes} onAddHome={handleAddHome} />
+          </div>
+        );
+      case 'house':
+        return (
+          <div className="page-container">
+            <HousePage home={selectedHouse} onBack={handleBackHome} updateHomes={updateHomes} setScreen={setScreen} />
+          </div>
+        );
+        case 'todo':
+          return (
+            <div className="page-container--flex">
+              <ToDoPage setScreen={setScreen} houseId={selectedHouse?._id} />
+            </div>
+          );
+      case 'menu':
+          break;
+      case 'expenses':
+          break;
+      case 'calendar':
+          break;
+      default:
+        throw 'Error';
     }
   }
 
@@ -113,13 +137,7 @@ export default function App(){
           </MenuButton>
         </div>
         
-        <div className="page-container">
-          {screen === 'main' ? (
-            <MainPage onVisitHome={handleVisitHome} initialHomes={homes} onAddHome={handleAddHome} />
-          ) : (
-            <HousePage home={selectedHouse} onBack={handleBackHome} updateHomes={updateHomes} />
-          )}
-        </div>
+        { renderScreen() }
       </div>
     </ModeContext>
   );
