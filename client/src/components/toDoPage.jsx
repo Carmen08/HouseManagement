@@ -30,7 +30,7 @@ export default function ToDoPage({setScreen, houseId}){
         }
         fetchTasks();
     }, [houseId]);
-
+    
     function onAddTask(){
         const newTask = {
             houseId: houseId,
@@ -63,7 +63,26 @@ export default function ToDoPage({setScreen, houseId}){
     function onUpdateTask(id, task){
         //PUT tasks
         //if successful, then update the tasks state
-        setTasks(tasks.map(t => t._id === id ? {...t, ...task} : t));
+        const updatedTask = { 
+            text: task.text,
+            completed: task.completed ? 1 : 0
+        }
+        
+        async function putTask(){
+           const response = await fetch(`http://localhost:4000/api/v1/tasks/${id}`,{
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
+                body: JSON.stringify(updatedTask)
+            })
+            if(!response.ok){
+                const error = await response.json().catch(() => ({error: 'Unknown'}));
+                return alert('Failed to update task: ' + (error.error || response.statusText));
+            }
+            const data = await response.json();
+            const updatedTaskData = data.task;
+            setTasks(tasks.map(t => t._id === id ? {...t, ...updatedTaskData} : t));
+        }
+        putTask();
     }
 
     return (
@@ -103,7 +122,7 @@ function ToDoItem({initialText, completed, id, onUpdate}){
     function handleCheck(){
         if(!isEditing) {
             setChecked(current => !current);
-            onUpdate(id, {completed: !checked});
+            onUpdate(id, {completed: !checked, text: text});
         }
     }
 
@@ -111,7 +130,7 @@ function ToDoItem({initialText, completed, id, onUpdate}){
         e.preventDefault();
         if(!checked){
             setIsEditing(current => !current);
-            onUpdate(id, {text: text});
+            //onUpdate(id, {text: text});
         }
     }
 
@@ -119,7 +138,7 @@ function ToDoItem({initialText, completed, id, onUpdate}){
         if(e.key === 'Enter'){
             setText(e.target.value);
             setIsEditing(false);
-            onUpdate(id, {text: e.target.value});
+            onUpdate(id, {text: e.target.value, completed: checked});
         }
     }
     

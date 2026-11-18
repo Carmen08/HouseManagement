@@ -55,9 +55,10 @@ router.post('/', authMiddleware, async (req, res) => {
 router.put('/:id', authMiddleware, async (req, res) => {
     try{
         const {id} = req.params;
+        
         if(!id) return res.status(400).json({error: 'Missing id parameter'});
         if(!ObjectId.isValid(id)) return res.status(400).json({error: 'InvalidId'});
-
+        
         const {text, completed} = req.body || {};
         if(text && typeof text !== 'string') return res.status(400).json({error: 'Invalid or missing text'});
         if(completed !== undefined && completed !== 0 && completed !== 1) return res.status(400).json({error: 'Invalid or missing completed value'});
