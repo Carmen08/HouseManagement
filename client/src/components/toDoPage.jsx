@@ -1,17 +1,9 @@
-import {useState, useRef, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import './toDoPage.css';
 import Title from './Title';
 
 export default function ToDoPage({setScreen, houseId}){
     const [tasks, setTasks] = useState([]);
-    const nextId = useRef(0);
-    /*
-        * Títol ToDo list
-        * fletxa enrere al costat de la caseta per tornar a casa 
-        * Llistat de checks, amb tasques per fer, i a la dreta de cada tasca un botó per eliminar-la
-        * Botó per afegir tasca nova, que obre un input per escriure la tasca i un botó per guardar-la
-        * Quan es chequi una casella, tatxar-la i posar-la al final de la llista, i deschekjar-la si es deschequeja
-    */
 
     useEffect(() => {
         async function fetchTasks(){
@@ -55,8 +47,6 @@ export default function ToDoPage({setScreen, houseId}){
     }
 
     function onDeleteCompletedTasks(){
-        //DELETE task
-        //if succesfull, then update the tasks state
         async function deleteCompletedTasks(){
             const response = await fetch(`http://localhost:4000/api/v1/tasks/completed/${houseId}`, {
                 method: 'DELETE',
@@ -140,7 +130,6 @@ function ToDoItem({initialText, completed, id, onUpdate}){
         e.preventDefault();
         if(!checked){
             setIsEditing(current => !current);
-            //onUpdate(id, {text: text});
         }
     }
 
