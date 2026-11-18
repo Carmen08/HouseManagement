@@ -57,12 +57,22 @@ export default function ToDoPage({setScreen, houseId}){
     function onDeleteCompletedTasks(){
         //DELETE task
         //if succesfull, then update the tasks state
-        setTasks(tasks.filter(t => !t.completed));
+        async function deleteCompletedTasks(){
+            const response = await fetch(`http://localhost:4000/api/v1/tasks/completed/${houseId}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
+            })
+            if(!response.ok){
+                const error = await response.json().catch(() => ({error: 'Unknown'}));
+                return alert('Failed to delete completed tasks: ' + (error.error || response.statusText));
+            }
+            const data = await response.json();
+            setTasks(tasks.filter(t => !t.completed));
+        }
+        deleteCompletedTasks();
     }
 
     function onUpdateTask(id, task){
-        //PUT tasks
-        //if successful, then update the tasks state
         const updatedTask = { 
             text: task.text,
             completed: task.completed ? 1 : 0
