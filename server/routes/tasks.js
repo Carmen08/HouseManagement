@@ -22,7 +22,9 @@ router.get('/:houseId', authMiddleware, async (req, res) => {
     try{
         const houseId = new ObjectId(req.params.houseId);
         const collection = await getCollection('tasks');
-        const items = await collection.find({deleted: 0, houseId: houseId}).toArray();
+        const filter = {deleted: 0, houseId: houseId};
+        
+        const items = await collection.find(filter).toArray();
         res.json(items);
     } catch(err){
         console.error('Error fetching tasks from MongoDB:', err && err.message);
@@ -83,6 +85,28 @@ router.put('/:id', authMiddleware, async (req, res) => {
         console.error('Error updating task in MongoDB:', err && err.message);
         return res.status(500).json({ error: 'Failed to update task' });
     } finally{}
+})
+
+router.delete('/:id', authMiddleware, async (req, res) => {
+    try{
+        const {id} = req.params;
+        if(!id) return res.status(400).json({error: 'Missing id parameter'});
+        if(!ObjectId.isValid(id)) return res.status(400).json({error: 'Invalid id'});
+
+        const col = await getCollection('tasks');
+        const filter = {_id: new ObjectId(id)};
+
+        const result = await col.findOneAndDelete(filter);
+        if(!result) return res.status(404).json({error: 'Not found or not authorized'});
+
+        const deleted = normalizeTask(result);
+        return res.json({success: true, deleted});
+    } catch(err){
+        console.error('Error deleting task in MongoDB:', err && err.message);
+        return res.status(500).json({ error: 'Failed to delete task' });
+    } finally{
+
+    }
 })
 
 module.exports = router;
