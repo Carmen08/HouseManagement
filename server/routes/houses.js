@@ -89,7 +89,13 @@ router.delete('/:id', authMiddleware, async (req, res) => {
         const col = await getCollection('houses');
         const filter = {_id: new ObjectId(id)};
 
-        const result = await col.findOneAndDelete(filter);
+        const update = {
+            $set: {
+                deleted: 1
+            }
+        };
+
+        const result = await col.findOneAndUpdate(filter, update, { returnDocument: 'after'});
         if(!result) return res.status(404).json({error: 'Not found or not authorized'});
 
         const deleted = normalizeHouse(result);

@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import './housePage.css';
 import HouseMenu from "./HouseMenu";
-import Title from "./Title";
 
-export default function HousePage({ home, updateHomes, setScreen }) {
+export default function HousePage({ home, updateHomes, setScreen, fetchHouses }) {
   const [houseTitle, setHouseTitle] = useState(home.houseName);
+  
+  useEffect(() => {
+    fetchHouses();
+  }, [houseTitle]);
 
   function handleUpdateTitle(title){
     setHouseTitle(title);
@@ -19,7 +22,7 @@ export default function HousePage({ home, updateHomes, setScreen }) {
       ...home,
       houseName: houseTitle
     };
-    const response = await fetch(`http://localhost:4000/api/houses/${home._id}`, {
+    const response = await fetch(`http://localhost:4000/api/v1/houses/${home._id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json'},//, Authorization: `Bearer ${token}` },
         body: JSON.stringify(updatedHome)
@@ -37,7 +40,7 @@ export default function HousePage({ home, updateHomes, setScreen }) {
 
   function handleDeleteHome(){
     async function fetchDeleteHome(){
-      const response = await fetch(`http://localhost:4000/api/houses/${home._id}`, {
+      const response = await fetch(`http://localhost:4000/api/v1/houses/${home._id}`, {
         method: 'DELETE'
         //, headers: {Authorization: `Bearer ${token}`}
       })

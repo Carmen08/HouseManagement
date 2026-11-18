@@ -15,24 +15,25 @@ export default function App(){
   const modeClass = isDarkMode ? 'dark' : 'light';
 
   useEffect(() => {
-    async function fetchHouses()
-    {
-      try{
-        const response = await fetch('http://localhost:4000/api/v1/houses');
-        if(!response.ok){
-          throw new Error('HTTP Error:', response.status);
-        }
-        const houses = await response.json();
-        setHomes(houses);
-        setHomeIndex(houses.length);
-      } catch(err){
-        console.log('ERROR:', err.message);
-      } finally{
-
-      }
-    }
     fetchHouses();
   }, [homes]);
+
+  async function fetchHouses()
+  {
+    try{
+      const response = await fetch('http://localhost:4000/api/v1/houses');
+      if(!response.ok){
+        throw new Error('HTTP Error:', response.status);
+      }
+      const houses = await response.json();
+      setHomes(houses);
+      setHomeIndex(houses.length);
+    } catch(err){
+      console.log('ERROR:', err.message);
+    } finally{
+
+    }
+  }
 
   function handleClickMode(){
     setIsDarkMode(!isDarkMode);
@@ -94,7 +95,7 @@ export default function App(){
       case 'house':
         return (
           <div className="page-container">
-            <HousePage home={selectedHouse} onBack={handleBackHome} updateHomes={updateHomes} setScreen={setScreen} />
+            <HousePage home={selectedHouse} onBack={handleBackHome} updateHomes={updateHomes} setScreen={setScreen} fetchHouses={fetchHouses} />
           </div>
         );
         case 'todo':
