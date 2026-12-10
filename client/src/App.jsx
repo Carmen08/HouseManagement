@@ -17,7 +17,7 @@ export default function App(){
 
   useEffect(() => {
     fetchHouses();
-  }, [homes]);
+  }, []);
 
   async function fetchHouses()
   {
@@ -80,6 +80,13 @@ export default function App(){
   }
 
   function updateHomes(updatedHome, goBack = false){
+    setHomes(currentHomes => currentHomes.map(home => {
+      if(home._id === updatedHome._id) {
+        return {...home, deleted: updatedHome.deleted};
+      }
+      return home;
+    }));
+
     if(goBack) {
       handleBackHome();
     }
@@ -108,7 +115,7 @@ export default function App(){
       case 'menu':
         return (
           <div className='page-container--flex' >
-            <WeeklyMenu setScreen={setScreen}/>
+            <WeeklyMenu setScreen={setScreen} houseId={selectedHouse?._id} />
           </div>
         );
       case 'expenses':

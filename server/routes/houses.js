@@ -15,7 +15,7 @@ function normalizeHouse(house){
     const normalized = {...house};
 
     if(normalized._id && typeof normalized._id !== 'string') normalized._id = normalized._id.toString();
-
+    
     return normalized;
 }
 
