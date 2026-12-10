@@ -22,7 +22,7 @@
     width: 100%;
     max-width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
+    table-layout: auto;
     margin-bottom: 1.25rem;
 }
 
@@ -36,11 +36,13 @@
 }
 
 .weekly-menu__table--days-in-columns th:first-child {
-    width: 9%;
+    width: 1%;
+    white-space: nowrap;
 }
 
 .weekly-menu__table--days-in-columns th:nth-child(2) {
-    width: 11%;
+    width: 1%;
+    white-space: nowrap;
 }
 
 .weekly-menu__table input {
