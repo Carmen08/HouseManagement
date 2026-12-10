@@ -1,0 +1,72 @@
+.weekly-menu {
+    width: 100vw;
+    min-width: 0;
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    max-height: 10%;
+}
+
+.weekly-menu > .title {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.weekly-menu h2 {
+    margin: 0.75rem 0 0.4rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.weekly-menu__table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 1.25rem;
+}
+
+.weekly-menu__table th,
+.weekly-menu__table td {
+    border: 1px solid currentColor;
+    padding: 0.5rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.weekly-menu__table--days-in-columns th:first-child {
+    width: 9%;
+}
+
+.weekly-menu__table--days-in-columns th:nth-child(2) {
+    width: 11%;
+}
+
+.weekly-menu__table input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    padding: 0.25rem;
+}
+
+@media (max-width: 600px) {
+    .weekly-menu h2 {
+        font-size: 1rem;
+    }
+
+    .weekly-menu__table {
+        font-size: 0.75rem;
+    }
+
+    .weekly-menu__table th,
+    .weekly-menu__table td {
+        padding: 0.2rem;
+    }
+
+    .weekly-menu__table input {
+        padding: 0.15rem;
+    }
+} 
