@@ -3,6 +3,7 @@ import MenuButton from './MenuButton';
 export default function HouseMenu({ setScreen }){
     
     function handleMenuClick(goToPage){
+        console.log('HouseMenu handleMenuClick:', goToPage);
         switch(goToPage){
             case 'todo':
                 setScreen('todo');

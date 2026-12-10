@@ -5,6 +5,7 @@ import MenuButton from './components/MenuButton';
 import MainPage from './components/MainPage';
 import HousePage from './components/HousePage';
 import ToDoPage from './components/toDoPage';
+import WeeklyMenu from './components/WeeklyMenu';
 
 export default function App(){
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -105,7 +106,11 @@ export default function App(){
             </div>
           );
       case 'menu':
-          break;
+        return (
+          <div className='page-container--flex' >
+            <WeeklyMenu setScreen={setScreen}/>
+          </div>
+        );
       case 'expenses':
           break;
       case 'calendar':
