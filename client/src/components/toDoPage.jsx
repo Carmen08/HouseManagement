@@ -1,6 +1,7 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useContext} from 'react';
 import './toDoPage.css';
 import Title from './Title';
+import { ModeContext } from '../contexts/ModeContext';
 
 export default function ToDoPage({setScreen, houseId}){
     const [tasks, setTasks] = useState([]);
@@ -117,7 +118,8 @@ function ToDoItem({initialText, completed, id, onUpdate}){
     const [checked, setChecked] = useState(completed);
     const [isEditing, setIsEditing] = useState(false);
     const [text, setText] = useState(initialText);
-    const labelStyle = checked ? {textDecoration: 'line-through', color: 'gray'} : {textDecoration: 'none', color: 'black'};
+    var mode = useContext(ModeContext);
+    const labelStyle = checked ? {textDecoration: 'line-through', color: 'gray'} : {textDecoration: 'none', color: mode === 'dark' ? 'white' : 'black'};
 
     function handleCheck(){
         if(!isEditing) {
