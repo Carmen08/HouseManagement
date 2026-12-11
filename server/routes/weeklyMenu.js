@@ -54,4 +54,23 @@ router.post('/', authMiddleware, async (req, res) => {
     }
 })
 
+router.put('/', authMiddleware, async (req, res) => {
+    try{
+        const {menu, houseId} = req.body || {};
+        if(!menu) return res.status(400).json({error: 'Invalid or missing menu'});
+        if(!houseId || !ObjectId.isValid(houseId)) return res.status(400).json({error: 'Invalid or missing houseId'});
+
+        const collection = await getCollection('weeklyMenu');
+        const filter = {houseId: new ObjectId(houseId)};
+        const update = { $set: { menu: menu } };
+        const options = { returnDocument: 'after' };
+
+        const result = await collection.findOneAndUpdate(filter, update, options);
+        res.json(result);
+    } catch(err){
+        console.error('Error updating weekly menu in MongoDB:', err && err.message);
+        return res.status(500).json({ error: 'Failed to update weekly menu' });
+    }
+})
+
 module.exports = router;
