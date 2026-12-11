@@ -8,33 +8,33 @@ export default function WeeklyMenu({setScreen, houseId}){
     function createEmptyMenu(){
         const newMenu = {
             menu: {
-                lunes:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                monday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                martes:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                tuesday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                miercoles:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                wednesday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                jueves:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                thursday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                viernes:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                friday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                sabado:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                saturday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 },
-                domingo:{
-                    comida: {hidrato: '', proteina: '', verdura: ''},
-                    cena: {hidrato: '', proteina: '', verdura: ''}
+                sunday:{
+                    lunch: {carbs: '', protein: '', veggie: ''},
+                    dinner: {carbs: '', protein: '', veggie: ''}
                 }
             },
             houseId: houseId
@@ -54,7 +54,6 @@ export default function WeeklyMenu({setScreen, houseId}){
                 return alert('Failed to update menu: ' + (error.error || response.statusText));
             }
             const data = await response.json();
-            //const updatedMenu = data.menu;
             setMenu(data);
         } catch(err){}
     }
@@ -71,7 +70,6 @@ export default function WeeklyMenu({setScreen, houseId}){
                 return alert('Failed to add menu: ' + (error.error || response.statusText));
             }
             const data = await response.json();
-            // const createdMenu = data.menu;
             setMenu(data);
         } catch(err){}
     }
@@ -122,76 +120,76 @@ export default function WeeklyMenu({setScreen, houseId}){
         <table className="weekly-menu__table">
             <thead>
                 <tr>
-                    <th scope="col">Día</th>
-                    <th scope="col">Turno</th>
-                    <th scope="col">Hidrato</th>
-                    <th scope="col">Proteína</th>
-                    <th scope="col">Verdura</th>
+                    <th scope="col">Day</th>
+                    <th scope="col">Turn</th>
+                    <th scope="col">Carbs</th>
+                    <th scope="col">Protein</th>
+                    <th scope="col">Veggies</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Lunes</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="lunes" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Monday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="monday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu}     meal="cena" day="lunes" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="monday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Martes</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="martes" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Tuesday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="tuesday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="martes" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="tuesday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Miércoles</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="miercoles" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Wednesday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="wednesday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="miercoles" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="wednesday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Jueves</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="jueves" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Thursday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="thursday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="jueves" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="thursday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Viernes</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="viernes" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Friday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="friday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="viernes" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="friday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Sábado</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="sabado" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Saturday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="saturday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="sabado" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="saturday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="rowgroup" rowSpan="2">Domingo</th>
-                    <th scope="row">Comida</th>
-                    <RowMenu menu={menu} meal="comida" day="domingo" onChange={onChangeMenuInput} />
+                    <th scope="rowgroup" rowSpan="2">Sunday</th>
+                    <th scope="row">Lunch</th>
+                    <RowMenu menu={menu} meal="lunch" day="sunday" onChange={onChangeMenuInput} />
                 </tr>
                 <tr>
-                    <th scope="row">Cena</th>
-                    <RowMenu menu={menu} meal="cena" day="domingo" onChange={onChangeMenuInput} />
+                    <th scope="row">Dinner</th>
+                    <RowMenu menu={menu} meal="dinner" day="sunday" onChange={onChangeMenuInput} />
                 </tr>
             </tbody>
         </table>
@@ -201,9 +199,9 @@ export default function WeeklyMenu({setScreen, houseId}){
 function RowMenu({menu, meal, day, onChange}){
     return (
         <>
-         <td><input type="text" aria-label={`Hidrato para la ${meal} del ${day}`} value={menu?.menu?.[day]?.[meal]?.hidrato || ''} onChange={(e) => onChange(day, meal, "hidrato", e.target.value)}/></td>
-         <td><input type="text" aria-label={`Proteína para la ${meal} del ${day}`} value={menu?.menu?.[day]?.[meal]?.proteina || ''} onChange={(e) => onChange(day, meal, "proteina", e.target.value)}/></td>
-         <td><input type="text" aria-label={`Verdura para la ${meal} del ${day}`} value={menu?.menu?.[day]?.[meal]?.verdura || ''} onChange={(e) => onChange(day, meal, "verdura", e.target.value)}/></td>
+         <td><input type="text" aria-label={`Carbs for ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.hidrato || ''} onChange={(e) => onChange(day, meal, "hidrato", e.target.value)}/></td>
+         <td><input type="text" aria-label={`Protein for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.proteina || ''} onChange={(e) => onChange(day, meal, "proteina", e.target.value)}/></td>
+         <td><input type="text" aria-label={`Vegetable for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.verdura || ''} onChange={(e) => onChange(day, meal, "verdura", e.target.value)}/></td>
         </>
     );
 }
