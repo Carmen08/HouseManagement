@@ -8,7 +8,7 @@ const { ObjectId } = require('mongodb');
 function authMiddleware(req, res, next){
     next();
 }
-//Only one menu per house
+
 router.get('/:houseId', authMiddleware, async (req, res) => {
     try{
         const houseId = new ObjectId(req.params.houseId);
@@ -25,17 +25,18 @@ router.get('/:houseId', authMiddleware, async (req, res) => {
 })
 
 router.post('/', authMiddleware, async (req, res) => {
-    try{
-        const {menu, houseId} = req.body || {};
+    const {menu, houseId} = req.body || {};
+    const filter = {houseId: new ObjectId(houseId)};
+
+    try{       
         if(!menu) return res.status(400).json({error: 'Invalid or missing menu'});
         if(!houseId || !ObjectId.isValid(houseId)) return res.status(400).json({error: 'Invalid or missing houseId'});
 
         const collection = await getCollection('weeklyMenu');
-        const filter = {houseId: new ObjectId(houseId)};
         const dbMenu = await collection.findOne(filter);
-
+        
         if(dbMenu){
-           res.status(400).json({error: 'Menu already exists for this house. Use PUT to update.'});
+            res.status(200).json(dbMenu);
            return;
         }
         
@@ -43,6 +44,11 @@ router.post('/', authMiddleware, async (req, res) => {
         const createdMenu = await collection.findOne({_id: result.insertedId});
         res.status(201).json(createdMenu);
     } catch(err){
+        if(err && err.code === 11000){
+            const collection = await getCollection('weeklyMenu');
+            const existingMenu = await collection.findOne(filter);
+            return res.status(200).json(existingMenu);
+        }
         console.error('Error saving weekly menu to MongoDB:', err && err.message);
         return res.status(500).json({ error: 'Failed to save weekly menu' });
     }

@@ -39,20 +39,21 @@ export default function WeeklyMenu({setScreen, houseId}){
         return newMenu;
     }
 
-    // function handleMenuChange(day, meal, field, value){
-    //     console.log(`Updating menu for ${day} ${meal} ${field} to ${value}`);
-    //     console.log(`Current menu state:`, menu);
-    //     setMenu(prevMenu => ({
-    //         ...prevMenu,
-    //         [day]: {
-    //             ...prevMenu[day],
-    //             [meal]: {
-    //                 ...prevMenu[day][meal],
-    //                 [field]: value
-    //             }
-    //         }
-    //     }));
-    // }
+    function handleMenuChange(day, meal, field, value){
+        console.log(`Updating menu for ${day} ${meal} ${field} to ${value}`);
+        console.log(`Current menu state:`, menu);
+        console.log('Menu[day]:' , menu.menu[day]);
+        // setMenu(prevMenu => ({
+        //     ...prevMenu,
+        //     [day]: {
+        //         ...prevMenu[day],
+        //         [meal]: {
+        //             ...prevMenu[day][meal],
+        //             [field]: value
+        //         }
+        //     }
+        // }));
+    }
 
     async function postNewMenu(){
         try{
@@ -79,7 +80,9 @@ export default function WeeklyMenu({setScreen, houseId}){
                     throw new Error('HTTP Error:', response.status);
                 }
                 const menu = await response.json();
+                console.log('Fetched menu:', menu);
                 if(!menu){
+                    console.log('No menu found for houseId:', houseId, 'Creating new menu... //menu:', menu);
                     postNewMenu();
                 }
                 else setMenu(menu);
