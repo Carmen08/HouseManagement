@@ -5,6 +5,7 @@ import MenuButton from './components/MenuButton';
 import MainPage from './components/MainPage';
 import HousePage from './components/HousePage';
 import ToDoPage from './components/toDoPage';
+import WeeklyMenu from './components/WeeklyMenu';
 
 export default function App(){
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -16,7 +17,7 @@ export default function App(){
 
   useEffect(() => {
     fetchHouses();
-  }, [homes]);
+  }, []);
 
   async function fetchHouses()
   {
@@ -79,6 +80,13 @@ export default function App(){
   }
 
   function updateHomes(updatedHome, goBack = false){
+    setHomes(currentHomes => currentHomes.map(home => {
+      if(home._id === updatedHome._id) {
+        return {...home, deleted: updatedHome.deleted};
+      }
+      return home;
+    }));
+
     if(goBack) {
       handleBackHome();
     }
@@ -105,7 +113,11 @@ export default function App(){
             </div>
           );
       case 'menu':
-          break;
+        return (
+          <div className='page-container--flex' >
+            <WeeklyMenu setScreen={setScreen} houseId={selectedHouse?._id} />
+          </div>
+        );
       case 'expenses':
           break;
       case 'calendar':

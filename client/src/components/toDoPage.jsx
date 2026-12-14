@@ -9,7 +9,7 @@ export default function ToDoPage({setScreen, houseId}){
     useEffect(() => {
         async function fetchTasks(){
             try{
-                const response = await fetch(`http://localhost:4000/api/v1/tasks/${houseId}`);
+                const response = await fetch(`http://localhost:4000/api/v1/weeklyMenu/${houseId}`);
                 if(!response.ok){
                     throw new Error('HTTP Error:', response.status);
                 }

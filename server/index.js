@@ -19,6 +19,9 @@ app.use('/api/v1/houses', houses);
 const tasks = require('./routes/tasks');
 app.use('/api/v1/tasks', tasks);
 
+const weeklyMenu = require('./routes/weeklyMenu');
+app.use('/api/v1/weeklyMenu', weeklyMenu);
+
 const port = 4000
 app.listen(port, () => {
 	console.log(`Backend listening on http://localhost:${port}`)

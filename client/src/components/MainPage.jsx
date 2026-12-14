@@ -10,7 +10,7 @@ export default function MainPage({ onVisitHome, initialHomes, onAddHome }){
                     <path d="M14.8 12.4a1 1 0 0 0-.8-.4h-4a1 1 0 0 0-1 1v8m6-3h6m-3-3v6"/>
                 </g>
             </MenuButton>
-            {initialHomes.map(h => {
+            {initialHomes.filter(h => !h.deleted).map(h => {
                 return (
                 <MenuButton
                     key={h._id}

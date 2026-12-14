@@ -49,7 +49,9 @@ export default function HousePage({ home, updateHomes, setScreen, fetchHouses })
         alert('Failed to delete: ' + (err.error || response.statusText));
         return;
       }
-      const deleted = await response.json().deleted;
+      const json = await response.json();
+      const deleted = json.deleted;
+      
       updateHomes({
         ...deleted,
         deleted: 1
