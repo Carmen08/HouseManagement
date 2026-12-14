@@ -73,3 +73,15 @@
     }
 } 
 
+.menu-changed-txt{
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: #f06340cb;
+    color: #57450f;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: visibility 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}

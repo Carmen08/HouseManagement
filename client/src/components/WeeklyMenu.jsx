@@ -5,7 +5,8 @@ import { ModeContext } from '../contexts/ModeContext';
 
 export default function WeeklyMenu({setScreen, houseId}){
     const [menu, setMenu] = useState(createEmptyMenu());
-
+    const [menuChanged, setMenuChanged] = useState(false);
+    
     function createEmptyMenu(){
         const newMenu = {
             menu: {
@@ -56,6 +57,7 @@ export default function WeeklyMenu({setScreen, houseId}){
             }
             const data = await response.json();
             setMenu(data);
+            setMenuChanged(false);
         } catch(err){}
     }
 
@@ -98,9 +100,10 @@ export default function WeeklyMenu({setScreen, houseId}){
     }, [houseId]);
 
     function onChangeMenuInput(day, meal, field, value){
-         const newMenu = {...menu};
-         newMenu.menu[day][meal][field] = value;
-         setMenu(newMenu);
+        const newMenu = {...menu};
+        newMenu.menu[day][meal][field] = value;
+        setMenu(newMenu);
+        if(!menuChanged) setMenuChanged(true);
     }
 
     return (
@@ -117,6 +120,7 @@ export default function WeeklyMenu({setScreen, houseId}){
                 <title>Save menu</title>
                 <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 6L9 17l-5-5" color="green"/>
             </svg>
+            <div className="menu-changed-txt" style={{visibility: menuChanged ? 'visible' : 'hidden'}}>Changes not saved</div>
         </Title>
         <table className="weekly-menu__table">
             <thead>
