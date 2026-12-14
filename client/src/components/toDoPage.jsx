@@ -106,7 +106,6 @@ export default function ToDoPage({setScreen, houseId}){
                 </svg>
             </Title>
             <ul className="todo-list">
-                {console.log('Rendering tasks:', tasks)}
                 {tasks.map((task, index) => (
                     <ToDoItem key={task._id} initialText={task.text} completed={task.completed} id={task._id} onUpdate={onUpdateTask} />
                 ))}
