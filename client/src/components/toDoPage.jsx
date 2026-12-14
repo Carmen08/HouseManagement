@@ -9,7 +9,7 @@ export default function ToDoPage({setScreen, houseId}){
     useEffect(() => {
         async function fetchTasks(){
             try{
-                const response = await fetch(`http://localhost:4000/api/v1/weeklyMenu/${houseId}`);
+                const response = await fetch(`http://localhost:4000/api/v1/tasks/${houseId}`);
                 if(!response.ok){
                     throw new Error('HTTP Error:', response.status);
                 }
@@ -106,6 +106,7 @@ export default function ToDoPage({setScreen, houseId}){
                 </svg>
             </Title>
             <ul className="todo-list">
+                {console.log('Rendering tasks:', tasks)}
                 {tasks.map((task, index) => (
                     <ToDoItem key={task._id} initialText={task.text} completed={task.completed} id={task._id} onUpdate={onUpdateTask} />
                 ))}
