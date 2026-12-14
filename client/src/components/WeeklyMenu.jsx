@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import Title from './Title';
 import './weeklyMenu.css';
+import { ModeContext } from '../contexts/ModeContext';
 
 export default function WeeklyMenu({setScreen, houseId}){
     const [menu, setMenu] = useState(createEmptyMenu());
@@ -197,11 +198,13 @@ export default function WeeklyMenu({setScreen, houseId}){
 }
 
 function RowMenu({menu, meal, day, onChange}){
+    const context = useContext(ModeContext);
+    
     return (
         <>
-         <td><input type="text" aria-label={`Carbs for ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.hidrato || ''} onChange={(e) => onChange(day, meal, "hidrato", e.target.value)}/></td>
-         <td><input type="text" aria-label={`Protein for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.proteina || ''} onChange={(e) => onChange(day, meal, "proteina", e.target.value)}/></td>
-         <td><input type="text" aria-label={`Vegetable for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.verdura || ''} onChange={(e) => onChange(day, meal, "verdura", e.target.value)}/></td>
+         <td><input className={`form-input ${context}`} type="text" aria-label={`Carbs for ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.hidrato || ''} onChange={(e) => onChange(day, meal, "hidrato", e.target.value)}/></td>
+         <td><input className={`form-input ${context}`} type="text" aria-label={`Protein for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.proteina || ''} onChange={(e) => onChange(day, meal, "proteina", e.target.value)}/></td>
+         <td><input className={`form-input ${context}`} type="text" aria-label={`Vegetable for the ${meal} of ${day}`} value={menu?.menu?.[day]?.[meal]?.verdura || ''} onChange={(e) => onChange(day, meal, "verdura", e.target.value)}/></td>
         </>
     );
 }
